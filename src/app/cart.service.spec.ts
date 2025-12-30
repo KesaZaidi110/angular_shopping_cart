@@ -1,0 +1,16 @@
+import { TestBed } from '@angular/core/testing';
+import { CartService } from './cart.service';
+
+describe('CartService', () => {
+  let service: CartService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(CartService);
+  });
+
+  it('should add item to cart', () => {
+    service.addToCart({ name: 'Test Product' });
+    expect(service.getCartItems().length).toBe(1);
+  });
+});

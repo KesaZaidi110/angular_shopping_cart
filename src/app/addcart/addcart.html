@@ -1,0 +1,38 @@
+<h2>Your Cart</h2>
+
+<div *ngIf="items.length === 0" >
+  Cart is empty 
+</div>
+
+<div *ngFor="let item of items" class="cart-item">
+  
+      
+  
+  <div class="title">{{ item.title }}</div>
+  <div>Price: ₹{{ item.price }}</div>
+  
+  <div class="qty-box"> 
+
+
+    <button (click)="decreaseQty(item.id)">-</button>
+
+
+    <span>{{ item.quantity }}</span>
+
+    <button (click)="increaseQty(item.id)">+</button>
+  </div>
+
+  <div class="subtotal">
+
+       Subtotal: ₹{{ item.price * item.quantity }}
+  </div>
+
+  <button     class="remove" (click)="removeItem(item.id)">Remove </button>
+
+</div>
+
+<hr>
+
+<h3>Total Amount: ₹{{ total }}</h3>
+
+<button class="clear" (click)="clearCart()">Clear Cart</button>

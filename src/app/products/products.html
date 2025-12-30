@@ -1,0 +1,10 @@
+<h2>Products</h2>
+
+<div class="product-card" *ngFor="let p of products">
+  <h3>{{ p.name }}</h3>
+  <p>{{ p.price | currency:'INR':'symbol' }}</p>
+
+  <button (click)="add(p)">Add to Cart</button>
+       <br><br>
+   <button routerLink="/cart">Go to Cart</button>
+</div>
